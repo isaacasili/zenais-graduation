@@ -77,6 +77,21 @@ h1 {
   font-variant-numeric: tabular-nums; font-weight: 500;
 }
 .cal { font-size: 14px; color: var(--yes); font-weight: 500; }
+.live {
+  display: grid; justify-items: center; gap: 2px;
+  background: var(--ground); color: var(--paper); border-radius: 12px; padding: 18px 16px;
+}
+.live .n { font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 1; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.live .l { font-size: 15px; font-weight: 500; }
+.live .sub { font-size: 12px; opacity: .75; display: flex; align-items: center; gap: 6px; }
+.live .dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd08f; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+select {
+  width: 100%; font: inherit; font-size: 17px; color: var(--ink);
+  padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff;
+}
+select:focus-visible { outline: 3px solid var(--gold-soft); border-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .live .dot { animation: none; } }
 .rsvp { display: grid; gap: 14px; text-align: left; }
 .rsvp h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0; text-align: center; }
 .rsvp p.hint { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
@@ -160,6 +175,11 @@ input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-col
     <hr class="rule">
 
     <section class="rsvp" aria-labelledby="rsvp-h">
+      <div class="live" id="live" hidden>
+        <span class="n" id="live-n">0</span>
+        <span class="l" id="live-l">people are coming so far</span>
+        <span class="sub"><span class="dot"></span><span id="live-sub">Live count</span></span>
+      </div>
       <h2 id="rsvp-h">Will you join us?</h2>
       <p class="hint">Kindly let us know so we can welcome you well. Your reply opens in WhatsApp; just press Send.</p>
 
@@ -167,6 +187,17 @@ input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-col
         <div class="field">
           <label for="guest-name">Your name</label>
           <input type="text" id="guest-name" autocomplete="name" placeholder="e.g. Mama Neema" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="party">How many people are coming, including you?</label>
+          <select id="party">
+            <option value="1">Just me (1)</option>
+            <option value="2">2 people</option>
+            <option value="3">3 people</option>
+            <option value="4">4 people</option>
+            <option value="5">5 people</option>
+            <option value="6">6 people</option>
+          </select>
         </div>
         <div class="choices">
           <a class="btn yes" id="btn-yes" href="https://wa.me/255767688108?text=RSVP%3A%20YES%2C%20I%20will%20attend%20Zenais%27s%20graduation">Yes, I will attend</a>
@@ -192,6 +223,36 @@ const HOST_WHATSAPP = "255767688108";
 const FORM = { yes: "yes", no: "no" };
 const ready = true;
 const nameEl = document.getElementById("guest-name");
+const partyEl = document.getElementById("party");
+
+/* ---- Live count of people coming (free public counter) ---- */
+const COUNTER = "https://abacus.jasoncameron.dev";
+const NS = "zenais-grad-28nov2026-k7q4";
+const liveBox = document.getElementById("live");
+const liveN = document.getElementById("live-n");
+const liveL = document.getElementById("live-l");
+async function getCount(key) {
+  const r = await fetch(COUNTER + "/get/" + NS + "/" + key, { cache: "no-store" });
+  if (r.status === 404) return 0;
+  if (!r.ok) throw new Error("count unavailable");
+  const j = await r.json();
+  return typeof j.value === "number" ? j.value : 0;
+}
+async function refreshLive() {
+  try {
+    const n = await getCount("people");
+    liveN.textContent = String(n);
+    liveL.textContent = n === 0 ? "Be the first to say you're coming!" : (n === 1 ? "person is coming so far" : "people are coming so far");
+    liveBox.hidden = false;
+  } catch (e) { /* keep the last number; hide only if never loaded */ }
+}
+function addCount(key, times) {
+  for (let i = 0; i < times; i++) {
+    try { fetch(COUNTER + "/hit/" + NS + "/" + key, { keepalive: true, cache: "no-store" }).catch(() => {}); } catch (e) {}
+  }
+}
+refreshLive();
+setInterval(refreshLive, 15000);
 const msg = document.getElementById("msg");
 const yesBtn = document.getElementById("btn-yes");
 const noBtn = document.getElementById("btn-no");
@@ -203,8 +264,9 @@ function load(k) { try { return localStorage.getItem(k); } catch (e) { return nu
 
 function linkFor(answer) {
   const name = nameEl.value.trim() || "a guest";
+  const n = partyEl.value;
   const text = answer === "yes"
-    ? "RSVP: YES, I will attend\nName: " + name + "\n\nThank you for inviting me to Zenais's graduation on Saturday 28 Nov 2026, 7:00 PM at Kilihome Moshi. See you there!"
+    ? "RSVP: YES, I will attend\nName: " + name + "\nNumber of people: " + n + "\n\nThank you for inviting me to Zenais's graduation on Saturday 28 Nov 2026, 7:00 PM at Kilihome Moshi. See you there!"
     : "RSVP: NO, I will not attend\nName: " + name + "\n\nThank you for inviting me to Zenais's graduation. Sorry I can't make it. Congratulations to Zenais!";
   return "https://wa.me/" + HOST_WHATSAPP + "?text=" + encodeURIComponent(text);
 }
@@ -245,12 +307,24 @@ function handle(choice) {
     }
     e.preventDefault();
     refreshLinks();
+    if (!load("rsvp-counted")) {
+      if (choice === "yes") {
+        const n = parseInt(partyEl.value, 10) || 1;
+        addCount("people", n);
+        addCount("yes", 1);
+        liveN.textContent = String((parseInt(liveN.textContent, 10) || 0) + n);
+      } else {
+        addCount("no", 1);
+      }
+      store("rsvp-counted", choice);
+    }
     store("rsvp-choice", choice);
     const link = linkFor(FORM[choice]);
     showThanks(choice, name);
     window.location.href = link;
   };
 }
+partyEl.addEventListener("change", refreshLinks);
 yesBtn.addEventListener("click", handle("yes"));
 noBtn.addEventListener("click", handle("no"));
 document.getElementById("change").addEventListener("click", () => {
