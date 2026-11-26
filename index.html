@@ -169,8 +169,8 @@ input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-col
           <input type="text" id="guest-name" autocomplete="name" placeholder="e.g. Mama Neema" maxlength="80">
         </div>
         <div class="choices">
-          <a class="btn yes" id="btn-yes" target="_blank" rel="noopener" href="#">Yes, I will attend</a>
-          <a class="btn no" id="btn-no" target="_blank" rel="noopener" href="#">No, I will not attend</a>
+          <a class="btn yes" id="btn-yes" href="https://wa.me/255767688108?text=RSVP%3A%20YES%2C%20I%20will%20attend%20Zenais%27s%20graduation">Yes, I will attend</a>
+          <a class="btn no" id="btn-no" href="https://wa.me/255767688108?text=RSVP%3A%20NO%2C%20I%20will%20not%20attend%20Zenais%27s%20graduation">No, I will not attend</a>
         </div>
         <p class="msg" id="msg" role="status"></p>
       </div>
@@ -243,9 +243,12 @@ function handle(choice) {
       nameEl.focus();
       return;
     }
+    e.preventDefault();
     refreshLinks();
     store("rsvp-choice", choice);
-    setTimeout(() => showThanks(choice, name), 300);
+    const link = linkFor(FORM[choice]);
+    showThanks(choice, name);
+    window.location.href = link;
   };
 }
 yesBtn.addEventListener("click", handle("yes"));
