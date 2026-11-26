@@ -161,7 +161,7 @@ input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-col
 
     <section class="rsvp" aria-labelledby="rsvp-h">
       <h2 id="rsvp-h">Will you join us?</h2>
-      <p class="hint">Kindly let us know so we can welcome you well.</p>
+      <p class="hint">Kindly let us know so we can welcome you well. Your reply opens in WhatsApp; just press Send.</p>
 
       <div id="form-area" style="display:grid;gap:14px">
         <div class="field">
@@ -187,20 +187,10 @@ input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-col
 </main>
 
 <script>
-/* ---- RSVP setup: paste values from your Google Form's pre-filled link ----
-   url        : https://docs.google.com/forms/d/e/XXXX/formResponse
-   nameEntry  : the entry number for the "Name" question, e.g. "entry.123456"
-   answerEntry: the entry number for the "Will you attend?" question
-   yes / no   : the two answer options, spelled exactly as in the form       */
-const FORM = {
-  url: "",
-  nameEntry: "",
-  answerEntry: "",
-  yes: "Yes, I will attend",
-  no: "No, I will not attend"
-};
-
-const ready = !!(FORM.url && FORM.nameEntry && FORM.answerEntry);
+/* ---- RSVP: replies go as a WhatsApp message to the host ---- */
+const HOST_WHATSAPP = "255767688108";
+const FORM = { yes: "yes", no: "no" };
+const ready = true;
 const nameEl = document.getElementById("guest-name");
 const msg = document.getElementById("msg");
 const yesBtn = document.getElementById("btn-yes");
@@ -212,11 +202,11 @@ function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStora
 function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
 function linkFor(answer) {
-  const p = new URLSearchParams();
-  p.set(FORM.nameEntry, nameEl.value.trim());
-  p.set(FORM.answerEntry, answer);
-  p.set("submit", "Submit");
-  return FORM.url + "?" + p.toString();
+  const name = nameEl.value.trim() || "a guest";
+  const text = answer === "yes"
+    ? "RSVP: YES, I will attend\nName: " + name + "\n\nThank you for inviting me to Zenais's graduation on Saturday 28 Nov 2026, 7:00 PM at Kilihome Moshi. See you there!"
+    : "RSVP: NO, I will not attend\nName: " + name + "\n\nThank you for inviting me to Zenais's graduation. Sorry I can't make it. Congratulations to Zenais!";
+  return "https://wa.me/" + HOST_WHATSAPP + "?text=" + encodeURIComponent(text);
 }
 function refreshLinks() {
   if (!ready) return;
@@ -229,8 +219,8 @@ function showThanks(choice, name) {
   thanks.classList.toggle("no", choice === "no");
   document.getElementById("thanks-title").textContent = choice === "yes" ? "Asante sana!" : "Thank you for letting us know";
   document.getElementById("thanks-text").textContent = choice === "yes"
-    ? name + ", we can't wait to see you on Saturday 28 November at 7:00 PM, Kilihome Moshi."
-    : name + ", we'll miss you. Thank you for celebrating Zenais in spirit.";
+    ? name + ", we can't wait to see you on Saturday 28 November at 7:00 PM, Kilihome Moshi. Please make sure you pressed Send in WhatsApp."
+    : name + ", we'll miss you. Thank you for celebrating Zenais in spirit. Please make sure you pressed Send in WhatsApp.";
 }
 
 if (!ready) {
