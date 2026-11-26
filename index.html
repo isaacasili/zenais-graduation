@@ -1,0 +1,284 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="You are invited: Zenais's Graduation"><meta property="og:description" content="Saturday 28 November 2026, 7:00 PM, Kilihome Moshi. Karibu sana!"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Zenais's Graduation Celebration</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one invitation card centered on a Kilimanjaro-night ground; single deliberate look for both themes */
+:root {
+  --ground: #0f2a24;      /* deep highland green */
+  --ground-2: #16382f;
+  --paper: #fdfaf3;       /* card stock */
+  --ink: #14302a;
+  --muted: #5d6f68;
+  --gold: #b8862b;
+  --gold-soft: #e9d3a3;
+  --yes: #1f6b4f;
+  --no: #8a3b32;
+  --line: #e4dccb;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body {
+  background: radial-gradient(120% 80% at 50% 0%, var(--ground-2), var(--ground) 70%);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100%;
+  padding-block: 32px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55);
+  position: relative;
+  overflow: hidden;
+}
+.frame {
+  margin: 12px;
+  border: 1px solid var(--gold-soft);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: -6px;
+  padding: 40px 28px 32px;
+  display: grid;
+  gap: 28px;
+  text-align: center;
+}
+.peak { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto -8px; }
+.eyebrow {
+  font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700; margin: 0;
+}
+.karibu { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--muted); margin: 0; }
+h1 {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(56px, 16vw, 92px); line-height: .95;
+  margin: 4px 0 0; letter-spacing: -.01em; text-wrap: balance;
+}
+.cap { width: 54px; height: auto; margin: 0 auto; display: block; }
+.lead { font-size: 17px; max-width: 42ch; margin: 0 auto; text-wrap: pretty; }
+.lead em { font-family: var(--display); font-style: italic; color: var(--gold); font-size: 1.05em; }
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+.details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.detail { display: grid; gap: 2px; min-width: 0; }
+.detail .k { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.detail .v { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.15; }
+.detail .s { font-size: 14px; color: var(--muted); }
+.countdown {
+  font-size: 14px; color: var(--ink); background: #f5ecd8;
+  border-radius: 999px; padding: 6px 14px; justify-self: center;
+  font-variant-numeric: tabular-nums; font-weight: 500;
+}
+.cal { font-size: 14px; color: var(--yes); font-weight: 500; }
+.rsvp { display: grid; gap: 14px; text-align: left; }
+.rsvp h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0; text-align: center; }
+.rsvp p.hint { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
+label { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+input[type=text] {
+  width: 100%; font: inherit; font-size: 17px; color: var(--ink);
+  padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff;
+}
+input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-color: var(--gold); }
+.field { display: grid; gap: 6px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 56px; padding: 10px 14px; border-radius: 10px;
+  font: inherit; font-weight: 700; font-size: 16px; line-height: 1.25;
+  text-decoration: none; cursor: pointer; border: 2px solid transparent;
+  transition: transform .12s ease, filter .12s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn.yes { background: var(--yes); color: #fff; }
+.btn.no { background: #fff; color: var(--no); border-color: #d9b7b1; }
+.btn[aria-disabled=true] { opacity: .55; cursor: not-allowed; transform: none; }
+.msg { margin: 0; font-size: 14px; text-align: center; min-height: 1.4em; color: var(--muted); }
+.msg.err { color: var(--no); font-weight: 500; }
+.thanks {
+  background: #eef5ef; border-radius: 10px; padding: 16px; text-align: center; display: grid; gap: 4px;
+}
+.thanks.no { background: #f8eeec; }
+.thanks strong { font-family: var(--display); font-size: 20px; }
+.thanks button { font: inherit; font-size: 14px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; justify-self: center; }
+.sign { font-family: var(--display); font-style: italic; color: var(--muted); margin: 0; font-size: 17px; }
+@media (max-width: 440px) {
+  .frame { padding: 32px 18px 26px; gap: 24px; }
+  .details { grid-template-columns: 1fr; gap: 14px; }
+  .choices { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+
+<main class="card">
+  <div class="frame">
+    <svg class="peak" viewBox="0 0 400 70" aria-hidden="true">
+      <path d="M0 70 L120 42 L170 18 L190 12 L205 8 L222 14 L250 22 L300 40 L400 70 Z" fill="#e9eee9"/>
+      <path d="M170 18 L190 12 L205 8 L222 14 L250 22 L236 24 L222 20 L210 25 L196 19 L183 24 Z" fill="#ffffff" stroke="#d8e0da" stroke-width="1"/>
+      <circle cx="320" cy="20" r="7" fill="#e9d3a3"/>
+    </svg>
+
+    <div style="display:grid;gap:10px">
+      <p class="karibu">Karibu sana · You are warmly invited</p>
+      <p class="eyebrow">to celebrate the graduation of</p>
+      <svg class="cap" viewBox="0 0 64 44" aria-hidden="true">
+        <path d="M32 2 L62 14 L32 26 L2 14 Z" fill="#14302a"/>
+        <path d="M14 19 V31 C14 36 50 36 50 31 V19 L32 26 Z" fill="#14302a"/>
+        <path d="M56 16 V30" stroke="#b8862b" stroke-width="2"/>
+        <circle cx="56" cy="32" r="3" fill="#b8862b"/>
+      </svg>
+      <h1>Zenais</h1>
+    </div>
+
+    <p class="lead">
+      Years of hard work, late nights and faith have led to this moment.
+      Family and friends, please come and share the joy with us as we
+      <em>honour, thank God and celebrate</em> this wonderful achievement together.
+    </p>
+
+    <hr class="rule">
+
+    <section class="details" aria-label="Event details">
+      <div class="detail"><span class="k">Date</span><span class="v">28 Nov 2026</span><span class="s">Saturday</span></div>
+      <div class="detail"><span class="k">Time</span><span class="v">7:00 PM</span><span class="s">Saa 1 usiku</span></div>
+      <div class="detail"><span class="k">Venue</span><span class="v">Kilihome</span><span class="s">Moshi, Kilimanjaro</span></div>
+    </section>
+
+    <div style="display:grid;gap:10px;justify-items:center">
+      <span class="countdown" id="countdown">Saturday, 28 November 2026</span>
+      <a class="cal" target="_blank" rel="noopener"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Zenais%27s%20Graduation%20Celebration&dates=20261128T190000%2F20261128T230000&ctz=Africa%2FDar_es_Salaam&location=Kilihome%2C%20Moshi&details=You%20are%20warmly%20invited%20to%20celebrate%20Zenais%27s%20graduation.">Add to my calendar</a>
+    </div>
+
+    <hr class="rule">
+
+    <section class="rsvp" aria-labelledby="rsvp-h">
+      <h2 id="rsvp-h">Will you join us?</h2>
+      <p class="hint">Kindly let us know so we can welcome you well.</p>
+
+      <div id="form-area" style="display:grid;gap:14px">
+        <div class="field">
+          <label for="guest-name">Your name</label>
+          <input type="text" id="guest-name" autocomplete="name" placeholder="e.g. Mama Neema" maxlength="80">
+        </div>
+        <div class="choices">
+          <a class="btn yes" id="btn-yes" target="_blank" rel="noopener" href="#">Yes, I will attend</a>
+          <a class="btn no" id="btn-no" target="_blank" rel="noopener" href="#">No, I will not attend</a>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+
+      <div class="thanks" id="thanks" hidden>
+        <strong id="thanks-title">Asante sana!</strong>
+        <span id="thanks-text"></span>
+        <button type="button" id="change">Change my answer</button>
+      </div>
+    </section>
+
+    <p class="sign">With love and gratitude, the family of Zenais</p>
+  </div>
+</main>
+
+<script>
+/* ---- RSVP setup: paste values from your Google Form's pre-filled link ----
+   url        : https://docs.google.com/forms/d/e/XXXX/formResponse
+   nameEntry  : the entry number for the "Name" question, e.g. "entry.123456"
+   answerEntry: the entry number for the "Will you attend?" question
+   yes / no   : the two answer options, spelled exactly as in the form       */
+const FORM = {
+  url: "",
+  nameEntry: "",
+  answerEntry: "",
+  yes: "Yes, I will attend",
+  no: "No, I will not attend"
+};
+
+const ready = !!(FORM.url && FORM.nameEntry && FORM.answerEntry);
+const nameEl = document.getElementById("guest-name");
+const msg = document.getElementById("msg");
+const yesBtn = document.getElementById("btn-yes");
+const noBtn = document.getElementById("btn-no");
+const formArea = document.getElementById("form-area");
+const thanks = document.getElementById("thanks");
+
+function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+function linkFor(answer) {
+  const p = new URLSearchParams();
+  p.set(FORM.nameEntry, nameEl.value.trim());
+  p.set(FORM.answerEntry, answer);
+  p.set("submit", "Submit");
+  return FORM.url + "?" + p.toString();
+}
+function refreshLinks() {
+  if (!ready) return;
+  yesBtn.href = linkFor(FORM.yes);
+  noBtn.href = linkFor(FORM.no);
+}
+function showThanks(choice, name) {
+  formArea.hidden = true;
+  thanks.hidden = false;
+  thanks.classList.toggle("no", choice === "no");
+  document.getElementById("thanks-title").textContent = choice === "yes" ? "Asante sana!" : "Thank you for letting us know";
+  document.getElementById("thanks-text").textContent = choice === "yes"
+    ? name + ", we can't wait to see you on Saturday 28 November at 7:00 PM, Kilihome Moshi."
+    : name + ", we'll miss you. Thank you for celebrating Zenais in spirit.";
+}
+
+if (!ready) {
+  [yesBtn, noBtn].forEach(b => b.setAttribute("aria-disabled", "true"));
+  msg.textContent = "Replies open shortly. Please check back soon.";
+}
+
+nameEl.value = load("rsvp-name") || "";
+refreshLinks();
+nameEl.addEventListener("input", () => { refreshLinks(); msg.textContent = ready ? "" : msg.textContent; msg.classList.remove("err"); store("rsvp-name", nameEl.value); });
+
+function handle(choice) {
+  return (e) => {
+    if (!ready) { e.preventDefault(); return; }
+    const name = nameEl.value.trim();
+    if (!name) {
+      e.preventDefault();
+      msg.textContent = "Please write your name first so we know who is replying.";
+      msg.classList.add("err");
+      nameEl.focus();
+      return;
+    }
+    refreshLinks();
+    store("rsvp-choice", choice);
+    setTimeout(() => showThanks(choice, name), 300);
+  };
+}
+yesBtn.addEventListener("click", handle("yes"));
+noBtn.addEventListener("click", handle("no"));
+document.getElementById("change").addEventListener("click", () => {
+  store("rsvp-choice", null);
+  thanks.hidden = true; formArea.hidden = false; nameEl.focus();
+});
+
+const prev = load("rsvp-choice");
+if (prev && nameEl.value.trim()) showThanks(prev, nameEl.value.trim());
+
+/* Countdown to 28 Nov 2026, 19:00 East Africa Time (UTC+3) */
+(function () {
+  const target = Date.UTC(2026, 10, 28, 16, 0, 0);
+  const el = document.getElementById("countdown");
+  function tick() {
+    const d = target - Date.now();
+    if (d <= 0) { el.textContent = d > -4 * 3600e3 ? "The celebration is happening now!" : "Thank you for celebrating with us"; return; }
+    const days = Math.floor(d / 864e5), hrs = Math.floor(d % 864e5 / 36e5), mins = Math.floor(d % 36e5 / 6e4);
+    el.textContent = (days ? days + (days === 1 ? " day, " : " days, ") : "") + hrs + " hr " + mins + " min to go";
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body></html>
