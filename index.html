@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="You are invited: Zenais's Graduation"><meta property="og:description" content="Saturday 28 November 2026, 7:00 PM, Kilihome Moshi. Karibu sana!"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Zenais's Graduation Celebration</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="You are invited: Zenais's Graduation"><meta property="og:description" content="Saturday 28 November 2026, 6:00 PM, Kilihome Moshi. Karibu sana!"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Zenais's Graduation Celebration</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap">
@@ -162,14 +162,14 @@ input[type=text]:focus-visible { outline: 3px solid var(--gold-soft); border-col
 
     <section class="details" aria-label="Event details">
       <div class="detail"><span class="k">Date</span><span class="v">28 Nov 2026</span><span class="s">Saturday</span></div>
-      <div class="detail"><span class="k">Time</span><span class="v">7:00 PM</span><span class="s">Saa 1 usiku</span></div>
+      <div class="detail"><span class="k">Time</span><span class="v">6:00 PM</span><span class="s">Saa 12 jioni</span></div>
       <div class="detail"><span class="k">Venue</span><span class="v">Kilihome</span><span class="s">Moshi, Kilimanjaro</span></div>
     </section>
 
     <div style="display:grid;gap:10px;justify-items:center">
       <span class="countdown" id="countdown">Saturday, 28 November 2026</span>
       <a class="cal" target="_blank" rel="noopener"
-         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Zenais%27s%20Graduation%20Celebration&dates=20261128T190000%2F20261128T230000&ctz=Africa%2FDar_es_Salaam&location=Kilihome%2C%20Moshi&details=You%20are%20warmly%20invited%20to%20celebrate%20Zenais%27s%20graduation.">Add to my calendar</a>
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Zenais%27s%20Graduation%20Celebration&dates=20261128T180000%2F20261128T220000&ctz=Africa%2FDar_es_Salaam&location=Kilihome%2C%20Moshi&details=You%20are%20warmly%20invited%20to%20celebrate%20Zenais%27s%20graduation.">Add to my calendar</a>
     </div>
 
     <hr class="rule">
@@ -266,7 +266,7 @@ function linkFor(answer) {
   const name = nameEl.value.trim() || "a guest";
   const n = partyEl.value;
   const text = answer === "yes"
-    ? "RSVP: YES, I will attend\nName: " + name + "\nNumber of people: " + n + "\n\nThank you for inviting me to Zenais's graduation on Saturday 28 Nov 2026, 7:00 PM at Kilihome Moshi. See you there!"
+    ? "RSVP: YES, I will attend\nName: " + name + "\nNumber of people: " + n + "\n\nThank you for inviting me to Zenais's graduation on Saturday 28 Nov 2026, 6:00 PM at Kilihome Moshi. See you there!"
     : "RSVP: NO, I will not attend\nName: " + name + "\n\nThank you for inviting me to Zenais's graduation. Sorry I can't make it. Congratulations to Zenais!";
   return "https://wa.me/" + HOST_WHATSAPP + "?text=" + encodeURIComponent(text);
 }
@@ -281,7 +281,7 @@ function showThanks(choice, name) {
   thanks.classList.toggle("no", choice === "no");
   document.getElementById("thanks-title").textContent = choice === "yes" ? "Asante sana!" : "Thank you for letting us know";
   document.getElementById("thanks-text").textContent = choice === "yes"
-    ? name + ", we can't wait to see you on Saturday 28 November at 7:00 PM, Kilihome Moshi. Please make sure you pressed Send in WhatsApp."
+    ? name + ", we can't wait to see you on Saturday 28 November at 6:00 PM, Kilihome Moshi. Please make sure you pressed Send in WhatsApp."
     : name + ", we'll miss you. Thank you for celebrating Zenais in spirit. Please make sure you pressed Send in WhatsApp.";
 }
 
@@ -335,9 +335,9 @@ document.getElementById("change").addEventListener("click", () => {
 const prev = load("rsvp-choice");
 if (prev && nameEl.value.trim()) showThanks(prev, nameEl.value.trim());
 
-/* Countdown to 28 Nov 2026, 19:00 East Africa Time (UTC+3) */
+/* Countdown to 28 Nov 2026, 18:00 East Africa Time (UTC+3) */
 (function () {
-  const target = Date.UTC(2026, 10, 28, 16, 0, 0);
+  const target = Date.UTC(2026, 10, 28, 15, 0, 0);
   const el = document.getElementById("countdown");
   function tick() {
     const d = target - Date.now();
